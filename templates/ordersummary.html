@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block header %}
+<div class="hero-wrap hero-bread" style="background-image: url('/media/ecomm4.jpg');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html"></a></span></p>
+            <h1 class="mb-0 bread">My Orders</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+<div class="container mt-5">
+
+    {% for i in orders %}
+    <div class="card mb-4 shadow-sm p-3">
+
+        <!-- Order Details -->
+        <div class="mb-3">
+            <strong>Order ID:</strong> {{ i.order_id }} <br>
+            <strong>Total:</strong> ₹{{ i.order_amount }} <br>
+            <strong>Ordered On:</strong> {{ i.ordered_date }} <br>
+            <strong>Status:</strong> <span class="badge rounded-pill {% if i.delivery_status == 'Pending' %}bg-warning{% else %}bg-success{% endif %}">{{i.delivery_status}}</span>
+        </div>
+
+        <!-- Ordered Items -->
+        {% for j in i.items.all %}
+        <div class="card mb-3 p-2">
+
+            <div class="row align-items-center">
+
+                <!-- Product Image -->
+                <div class="col-md-3 text-center">
+                    <img src="{{ j.product.image.url }}"
+                         class="img-fluid rounded"
+                         style="max-height:150px;">
+                </div>
+
+                <!-- Product Details -->
+                <div class="col-md-9">
+                    <p><strong>Product:</strong> {{ j.product.name }}</p>
+                    <p><strong>Price:</strong> ₹{{ j.product.price }}</p>
+                    <p><strong>Quantity:</strong> {{ j.quantity }}</p>
+                </div>
+
+            </div>
+
+        </div>
+        {% endfor %}
+
+    </div>
+    {% endfor %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block header %}
+<div class="hero-wrap hero-bread" style="background-image: url('{{category.image.url}}');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html">Home</a></span> </p>
+            <h1 class="mb-0 bread">{{category.name}}</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+
+<section class="ftco-section">
+    	<div class="container">
+    		<div class="row justify-content-center">
+                {% for i in category.products.all %}
+    			<div class="col-md-6 col-lg-3 ftco-animate">
+    				<div class="product">
+    					<a href="#" class="img-prod"><img height="250px" width="100%" src="{{i.image.url}}" alt="Colorlib Template">
+    						<div class="overlay"></div>
+    					</a>
+    					<div class="text py-3 pb-4 px-3 text-center">
+    						<h3><a href="{% url 'productdetail' i.id %}">{{i.name}}</a></h3>
+    						<div class="d-flex">
+    							<div class="pricing">
+		    						<p class="price"><span class="mr-2 price-dc">{{i.price}}</span><span class="price-sale">{{i.price}}</span></p>
+		    					</div>
+	    					</div>
+    					</div>
+    				</div>
+                    </div>
+                    {% endfor %}
+    			</div>
+            </div>
+{% endblock %}

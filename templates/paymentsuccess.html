@@ -1,0 +1,25 @@
+>{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block header %}
+<div class="hero-wrap hero-bread" style="background-image: url('/media/ecomm4.jpg');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html"></a></span></p>
+            <h1 class="mb-0 bread">Payment Successful</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+<div class="container w-25 p-5 mt-5 mb-5 text-center border border-2 border-light">
+    <i class="fa-regular fa-circle-check mt-4 text-success"style="font-size:25px"></i>
+    <h3>Payment Successfull</h3>
+    <p>Thank you for your payment</p>
+    <a href="{% url 'categories' %}">Go to Home</a>
+</div>
+
+
+{% endblock %}

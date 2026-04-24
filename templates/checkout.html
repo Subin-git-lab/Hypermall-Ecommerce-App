@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load crispy_forms_tags %}
+{% block header %}
+<div class="hero-wrap hero-bread" style="background-image: url('/media/ecomm4.jpg');">
+      <div class="container">
+        <div class="row no-gutters slider-text align-items-center justify-content-center">
+          <div class="col-md-9 ftco-animate text-center">
+          	<p class="breadcrumbs"><span class="mr-2"><a href="index.html"></a></span> </p>
+            <h1 class="mb-0 bread">Check Out</h1>
+          </div>
+        </div>
+      </div>
+    </div>
+{% endblock %}
+{% block content %}
+
+<section class="ftco-section">
+      <div class="container">
+        <div class="row justify-content-center">
+          <div class="col-xl-7 ftco-animate">
+						<form action="#" class="billing-form" method="POST">
+                            {% csrf_token %}
+							<h3 class="mb-4 billing-heading">Billing Details</h3>
+
+                            {{form|crispy}}
+
+                            <div class="mb-3">
+                                <input type="submit" class="btn btn-black py-3 px-3" onmouseover="this.style.backgroundColor='#000000'; this.style.color='white'; this.style.borderColor='#000000';"
+   onmouseout="this.style.backgroundColor='#000000'; this.style.color='white'; this.style.borderColor='#000000';" value="Place Order">
+                            </div>
+
+	          </form><!-- END -->
+					</div>
+
+	          </div>
+          </div> <!-- .col-md-8 -->
+        </div>
+      </div>
+    </section> <!-- .section -->
+
+
+{% endblock %}
